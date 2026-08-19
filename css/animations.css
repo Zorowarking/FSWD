@@ -1,0 +1,157 @@
+/* ==========================================
+   SOLE//SHIFT - ANIMATIONS & MOTION SYSTEM
+   ========================================== */
+
+/* REUSABLE ANIMATION CLASSES */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SCROLL REVEAL OBSERVER CLASSES */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* STAGGERED REVEALS FOR LISTS/FEATURE BLOCKS */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* INTRO ANIMATION SEQUENCE STAGES (Triggered by JS adding classes) */
+
+/* Intro Phase 1: Logo Pulse Fade */
+@keyframes introLogoFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+}
+
+.intro-logo-animating {
+  animation: introLogoFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero Elements Triggered State */
+.hero-title-line .word-wrapper.animated {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hero-description.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-actions.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-sneaker-img.animated {
+  opacity: 1;
+  transform: scale(1) rotate(-6deg);
+}
+
+/* GLOW PULSE EFFECT */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.hero-sneaker-glow {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* HOVER MICRO-INTERACTIONS */
+.button-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-hover::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  transition: transform 0.5s ease-out;
+}
+
+.button-hover:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.image-hover-zoom {
+  overflow: hidden;
+}
+
+.image-hover-zoom img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-hover-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ACCESSIBILITY: PREFERS REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  .hero-title-line .word-wrapper,
+  .hero-description,
+  .hero-actions,
+  .hero-sneaker-img {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

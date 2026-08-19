@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOLE//SHIFT - Collection Catalog. High-performance futuristic sneakers for running, street culture, and lifestyle. FIND YOUR SHIFT.">
+  <title>COLLECTION — SOLE//SHIFT</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar visible scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SOLE//SHIFT Home">
+        SOLE<span class="brand-slash">//</span>SHIFT
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="products.html" class="nav-link active">COLLECTION</a></li>
+          <li><a href="index.html#story" class="nav-link">STORY</a></li>
+          <li>
+            <a href="cart.html" class="nav-link" aria-label="Shopping Cart">
+              CART <span class="cart-count-badge">0</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="theme-toggle-btn" aria-label="Switch Theme">
+              <span class="theme-icon">🌙</span>
+              <span class="theme-text">DARK</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="products-page-main">
+    <section class="collection-hero-section">
+      <div class="container">
+        
+        <!-- EDITORIAL PAGE HEADER -->
+        <div class="collection-page-header reveal-on-scroll is-revealed">
+          <span class="section-tag">COLLECTION</span>
+          <h1 class="collection-main-title">
+            FIND YOUR <span class="text-accent">SHIFT.</span>
+          </h1>
+          <p class="collection-subtext">
+            Explore our architectural footwear lineup, engineered at the intersection of high-energy cushioning, technical fabrics, and street culture.
+          </p>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="category-filters-container reveal-on-scroll is-revealed stagger-1">
+          <div class="category-filters-wrapper" role="tablist" aria-label="Filter products by category">
+            <button class="filter-tab active" data-category="ALL" role="tab" aria-selected="true">
+              ALL <span class="filter-count" id="count-all">8</span>
+            </button>
+            <button class="filter-tab" data-category="RUNNING" role="tab" aria-selected="false">
+              RUNNING <span class="filter-count" id="count-running">2</span>
+            </button>
+            <button class="filter-tab" data-category="STREET" role="tab" aria-selected="false">
+              STREET <span class="filter-count" id="count-street">2</span>
+            </button>
+            <button class="filter-tab" data-category="LIFESTYLE" role="tab" aria-selected="false">
+              LIFESTYLE <span class="filter-count" id="count-lifestyle">2</span>
+            </button>
+            <button class="filter-tab" data-category="PERFORMANCE" role="tab" aria-selected="false">
+              PERFORMANCE <span class="filter-count" id="count-performance">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- EDITORIAL PRODUCTS GRID -->
+        <div class="editorial-collection-grid" id="full-collection-grid">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- EMPTY FILTER STATE -->
+        <div id="no-products-msg" class="no-products-state" style="display: none;">
+          <p class="font-heading">NO PRODUCTS FOUND IN THIS CATEGORY.</p>
+          <button class="btn-primary button-hover" onclick="filterCategory('ALL')" style="margin-top: 1.5rem;">VIEW ALL PRODUCTS →</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="footer-logo">SOLE<span class="text-accent">//</span>SHIFT</div>
+          <div class="footer-tagline">MOVE DIFFERENT.</div>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">NAVIGATION</h4>
+          <a href="products.html" class="footer-link">Collection</a>
+          <a href="index.html#story" class="footer-link">Story</a>
+          <a href="cart.html" class="footer-link">Cart</a>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">LEGAL & INFO</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Shipping & Returns</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SOLE//SHIFT. All rights reserved.</p>
+        <p>College FSWD Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MODULES -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    let currentFilter = 'ALL';
+
+    function renderFilteredProducts(category = 'ALL') {
+      currentFilter = category;
+      const grid = document.getElementById('full-collection-grid');
+      const emptyState = document.getElementById('no-products-msg');
+      if (!grid) return;
+
+      const filtered = window.SoleShiftProducts.getByCategory(category);
+      
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'block';
+        return;
+      }
+
+      if (emptyState) emptyState.style.display = 'none';
+
+      // Smooth fade re-render
+      grid.style.opacity = '0';
+      grid.style.transform = 'translateY(10px)';
+
+      setTimeout(() => {
+        grid.innerHTML = filtered.map((product, idx) => 
+          window.SoleShiftProducts.createProductCardHTML(product, idx)
+        ).join('');
+        
+        grid.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        grid.style.opacity = '1';
+        grid.style.transform = 'translateY(0)';
+      }, 150);
+    }
+
+    function updateCategoryCounts() {
+      const all = window.SoleShiftProducts.getAll();
+      const counts = {
+        ALL: all.length,
+        RUNNING: all.filter(p => p.category.toUpperCase() === 'RUNNING').length,
+        STREET: all.filter(p => p.category.toUpperCase() === 'STREET').length,
+        LIFESTYLE: all.filter(p => p.category.toUpperCase() === 'LIFESTYLE').length,
+        PERFORMANCE: all.filter(p => p.category.toUpperCase() === 'PERFORMANCE').length
+      };
+
+      for (const [cat, val] of Object.entries(counts)) {
+        const el = document.getElementById(`count-${cat.toLowerCase()}`);
+        if (el) el.textContent = val;
+      }
+    }
+
+    function filterCategory(cat) {
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach(tab => {
+        const isActive = tab.dataset.category === cat;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      renderFilteredProducts(cat);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCategoryCounts();
+      renderFilteredProducts('ALL');
+
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          filterCategory(tab.dataset.category);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

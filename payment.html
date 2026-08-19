@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOLE//SHIFT - Secure Checkout Terminal. Complete your sneaker purchase.">
+  <title>CHECKOUT — SOLE//SHIFT</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar visible scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SOLE//SHIFT Home">
+        SOLE<span class="brand-slash">//</span>SHIFT
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="products.html" class="nav-link">COLLECTION</a></li>
+          <li><a href="index.html#story" class="nav-link">STORY</a></li>
+          <li>
+            <a href="cart.html" class="nav-link" aria-label="Shopping Cart">
+              CART <span class="cart-count-badge">0</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="theme-toggle-btn" aria-label="Switch Theme">
+              <span class="theme-icon">🌙</span>
+              <span class="theme-text">DARK</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="payment-page-main">
+    <section class="checkout-section">
+      <div class="container">
+        
+        <!-- PAGE HEADER -->
+        <div class="checkout-page-header reveal-on-scroll is-revealed">
+          <span class="section-tag">SECURE CHECKOUT TERMINAL</span>
+          <h1 class="checkout-main-title">
+            CHECKOUT <span class="text-accent">& PAYMENT</span>
+          </h1>
+          <p class="checkout-subtext">Review your selection and enter delivery details to finalize your shift.</p>
+        </div>
+
+        <!-- TWO-COLUMN LAYOUT -->
+        <div class="checkout-grid-layout" id="checkout-main-content">
+          
+          <!-- LEFT COLUMN: ORDER SUMMARY -->
+          <div class="checkout-summary-column">
+            <div class="checkout-summary-card">
+              <div class="summary-card-header">
+                <h2 class="summary-card-title font-heading">ORDER SUMMARY</h2>
+                <span class="summary-item-count" id="summary-items-count">0 ITEMS</span>
+              </div>
+
+              <div class="checkout-items-list" id="checkout-items-list">
+                <!-- Dynamically populated from cart -->
+              </div>
+
+              <div class="checkout-calc-rows">
+                <div class="calc-row">
+                  <span>SUBTOTAL</span>
+                  <span id="checkout-subtotal">₹0</span>
+                </div>
+                <div class="calc-row">
+                  <span>ESTIMATED SHIPPING</span>
+                  <span class="text-accent font-heading">FREE</span>
+                </div>
+                <div class="calc-row">
+                  <span>ESTIMATED TAX (INCL.)</span>
+                  <span>₹0</span>
+                </div>
+
+                <div class="calc-divider"></div>
+
+                <div class="calc-row total-calc-row">
+                  <span class="font-heading">TOTAL AMOUNT</span>
+                  <span class="total-calc-val font-heading text-accent" id="checkout-total">₹0</span>
+                </div>
+              </div>
+
+              <div class="security-guarantee-box">
+                <div class="shield-icon">🔒</div>
+                <div class="security-text">
+                  <strong>256-BIT ENCRYPTED CHECKOUT</strong>
+                  <p>Your payment information is processed in an isolated simulated terminal environment.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: PAYMENT FORM -->
+          <div class="checkout-form-column">
+            <div class="checkout-form-card">
+              <form id="checkout-form" novalidate>
+                
+                <!-- SECTION 1: SHIPPING DETAILS -->
+                <div class="form-section-block">
+                  <h2 class="form-section-title font-heading">
+                    <span class="step-num">01</span> SHIPPING DETAILS
+                  </h2>
+
+                  <!-- FULL NAME -->
+                  <div class="form-group">
+                    <label for="fullName" class="form-label">FULL NAME <span class="required-star">*</span></label>
+                    <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Rahul Sharma" autocomplete="name" required />
+                    <div class="field-error-msg" id="error-fullName">Please enter your full name (at least 3 characters).</div>
+                  </div>
+
+                  <!-- EMAIL & PHONE ROW -->
+                  <div class="form-row-two">
+                    <div class="form-group">
+                      <label for="email" class="form-label">EMAIL ADDRESS <span class="required-star">*</span></label>
+                      <input type="email" id="email" name="email" class="form-input" placeholder="rahul@example.com" autocomplete="email" required />
+                      <div class="field-error-msg" id="error-email">Please enter a valid email address.</div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="phone" class="form-label">PHONE NUMBER <span class="required-star">*</span></label>
+                      <input type="tel" id="phone" name="phone" class="form-input" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel" required />
+                      <div class="field-error-msg" id="error-phone">Phone number must contain exactly 10 digits.</div>
+                    </div>
+                  </div>
+
+                  <!-- ADDRESS -->
+                  <div class="form-group">
+                    <label for="address" class="form-label">STREET ADDRESS <span class="required-star">*</span></label>
+                    <input type="text" id="address" name="address" class="form-input" placeholder="House/Flat No., Building, Street Name" autocomplete="street-address" required />
+                    <div class="field-error-msg" id="error-address">Please enter your complete street address.</div>
+                  </div>
+
+                  <!-- CITY & PINCODE ROW -->
+                  <div class="form-row-two">
+                    <div class="form-group">
+                      <label for="city" class="form-label">CITY <span class="required-star">*</span></label>
+                      <input type="text" id="city" name="city" class="form-input" placeholder="e.g. Mumbai" autocomplete="address-level2" required />
+                      <div class="field-error-msg" id="error-city">Please enter your city.</div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="pincode" class="form-label">PIN CODE <span class="required-star">*</span></label>
+                      <input type="text" id="pincode" name="pincode" class="form-input" placeholder="6-digit PIN code" maxlength="6" autocomplete="postal-code" required />
+                      <div class="field-error-msg" id="error-pincode">PIN code must contain exactly 6 digits.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SECTION 2: PAYMENT METHOD -->
+                <div class="form-section-block">
+                  <h2 class="form-section-title font-heading">
+                    <span class="step-num">02</span> PAYMENT CARD
+                  </h2>
+
+                  <!-- CARD NUMBER -->
+                  <div class="form-group">
+                    <label for="cardNumber" class="form-label">CARD NUMBER <span class="required-star">*</span></label>
+                    <div class="input-icon-wrapper">
+                      <input type="text" id="cardNumber" name="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number" required />
+                      <span class="card-brand-icon">💳</span>
+                    </div>
+                    <div class="field-error-msg" id="error-cardNumber">Card number must contain 16 digits.</div>
+                  </div>
+
+                  <!-- EXPIRY & CVV ROW -->
+                  <div class="form-row-two">
+                    <div class="form-group">
+                      <label for="expiry" class="form-label">EXPIRY DATE <span class="required-star">*</span></label>
+                      <input type="text" id="expiry" name="expiry" class="form-input" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp" required />
+                      <div class="field-error-msg" id="error-expiry">Enter valid unexpired date (MM/YY).</div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="cvv" class="form-label">CVV <span class="required-star">*</span></label>
+                      <input type="password" id="cvv" name="cvv" class="form-input" placeholder="3 digits" maxlength="3" autocomplete="cc-csc" required />
+                      <div class="field-error-msg" id="error-cvv">CVV must be 3 digits.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="form-submit-block">
+                  <button type="submit" class="btn-primary button-hover submit-payment-btn" id="pay-submit-btn">
+                    COMPLETE PURCHASE <span class="arrow">→</span>
+                  </button>
+                  <p class="simulated-payment-note">⚡ Demo Terminal — No real charges will be processed.</p>
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- EMPTY CHECKOUT FALLBACK -->
+        <div id="checkout-empty-state" class="empty-cart-container" style="display: none;">
+          <div class="empty-cart-card">
+            <div class="empty-icon-glow">
+              <span class="empty-bag-icon">🛒</span>
+            </div>
+            <h2 class="empty-title font-heading">NO ITEMS TO CHECK OUT</h2>
+            <p class="empty-desc">Your cart is currently empty. Add products before proceeding to checkout.</p>
+            <a href="products.html" class="btn-primary button-hover empty-cta-btn">
+              EXPLORE COLLECTION <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- SUCCESS MODAL OVERLAY -->
+  <div id="order-success-modal" class="modal-overlay" aria-hidden="true">
+    <div class="success-modal-container">
+      
+      <!-- ANIMATED SVG CHECKMARK -->
+      <div class="success-checkmark-wrapper">
+        <svg class="checkmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="23" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+
+      <div class="success-content">
+        <span class="success-tag">TRANSACTION SUCCESSFUL</span>
+        <h2 class="success-heading font-heading">ORDER CONFIRMED</h2>
+        <p class="success-message">Your order has been successfully placed.</p>
+        
+        <div class="order-details-box">
+          <div class="order-number-line font-heading">
+            ORDER <span class="text-accent" id="confirmed-order-id">#SS-48291</span>
+          </div>
+          <div class="delivery-estimate">
+            <span>Estimated delivery:</span>
+            <strong>3–5 business days</strong>
+          </div>
+        </div>
+
+        <a href="products.html" class="btn-primary button-hover success-continue-btn" id="success-continue-btn">
+          CONTINUE SHOPPING <span class="arrow">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="footer-logo">SOLE<span class="text-accent">//</span>SHIFT</div>
+          <div class="footer-tagline">MOVE DIFFERENT.</div>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">NAVIGATION</h4>
+          <a href="products.html" class="footer-link">Collection</a>
+          <a href="index.html#story" class="footer-link">Story</a>
+          <a href="cart.html" class="footer-link">Cart</a>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">LEGAL & INFO</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Shipping & Returns</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SOLE//SHIFT. All rights reserved.</p>
+        <p>College FSWD Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MODULES -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

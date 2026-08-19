@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOLE//SHIFT - Premium futuristic footwear engineered for movement, street culture, and everything in between. MOVE DIFFERENT.">
+  <title>SOLE//SHIFT — MOVE DIFFERENT.</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- INTRO PAGE-LOAD SEQUENCE OVERLAY -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-logo-box">
+      <div class="intro-logo-text">SOLE//SHIFT</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SOLE//SHIFT Home">
+        SOLE<span class="brand-slash">//</span>SHIFT
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="products.html" class="nav-link">COLLECTION</a></li>
+          <li><a href="#story" class="nav-link">STORY</a></li>
+          <li>
+            <a href="cart.html" class="nav-link">
+              CART <span class="cart-count-badge" aria-label="Cart items count">0</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="theme-toggle-btn" aria-label="Switch Theme">
+              <span class="theme-icon">🌙</span>
+              <span class="theme-text">DARK</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-text" aria-hidden="true">SOLE//SHIFT</div>
+      
+      <div class="container hero-grid">
+        <!-- Hero Text Content -->
+        <div class="hero-content">
+          <div class="hero-label">
+            <span>EST. 2026 / FUTURE FOOTWEAR</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-line">
+              <span class="word-wrapper">MOVE</span>
+            </span>
+            <span class="hero-title-line">
+              <span class="word-wrapper text-accent">DIFFERENT.</span>
+            </span>
+          </h1>
+
+          <p class="hero-description">
+            Premium sneakers engineered for movement, street culture and everything in between.
+          </p>
+
+          <div class="hero-actions">
+            <a href="products.html" class="btn-primary button-hover" id="hero-cta-primary">
+              EXPLORE COLLECTION <span class="arrow">→</span>
+            </a>
+            <a href="#story" class="link-secondary" id="hero-cta-secondary">
+              DISCOVER THE SHIFT <span class="arrow">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Sneaker Image Showcase -->
+        <div class="hero-visual">
+          <div class="hero-product-container">
+            <div class="hero-sneaker-glow"></div>
+            <img 
+              src="assets/sneakers/hero.png" 
+              alt="SOLE//SHIFT Futuristic Hero Sneaker" 
+              class="hero-sneaker-img"
+              id="hero-sneaker"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY & FEATURES SECTION -->
+    <section class="story-section" id="story">
+      <div class="container">
+        <div class="story-grid">
+          
+          <div class="story-statement-box">
+            <h2 class="story-statement reveal-on-scroll">
+              "NOT JUST A SNEAKER.<br>
+              <span class="text-accent">A SHIFT IN MOTION."</span>
+            </h2>
+          </div>
+
+          <div class="story-details">
+            <p class="story-paragraph reveal-on-scroll stagger-1">
+              We construct high-performance footwear at the intersection of cyber aesthetics, ergonomic motion, and underground street culture. Designed in 2026 for those who refuse to stand still.
+            </p>
+
+            <div class="feature-blocks">
+              <div class="feature-block reveal-on-scroll stagger-2">
+                <div class="feature-num">01 / PERFORMANCE</div>
+                <h3 class="feature-title">Built for movement.</h3>
+                <p class="feature-desc">Engineered with dynamic air cushioning and responsive shock absorption for high-intensity urban terrain.</p>
+              </div>
+
+              <div class="feature-block reveal-on-scroll stagger-3">
+                <div class="feature-num">02 / STREET</div>
+                <h3 class="feature-title">Designed for the culture.</h3>
+                <p class="feature-desc">Sharp futuristic silhouettes crafted from carbon composite materials and bold electric accents.</p>
+              </div>
+
+              <div class="feature-block reveal-on-scroll stagger-4">
+                <div class="feature-num">03 / FUTURE</div>
+                <h3 class="feature-title">Made for what's next.</h3>
+                <p class="feature-desc">Sustainable technical fabrics combined with avant-garde manufacturing techniques.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION PREVIEW SECTION -->
+    <section class="collection-section" id="collection-preview">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-tag">CURATED DROPS</span>
+            <h2 class="section-title">THE <span class="text-accent">SELECTION</span></h2>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collection-grid">
+          
+          <!-- Product Card 1 -->
+          <article class="product-card reveal-on-scroll stagger-1" data-id="air-max-dn8">
+            <div class="product-image-box">
+              <span class="product-badge">NEW RELEASE</span>
+              <img src="assets/sneakers/airmax_dn8.png" alt="AIR MAX DN8 - Running Sneaker" class="product-image" loading="lazy">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">AIR MAX DN8</h3>
+              <div class="product-meta">
+                <span class="product-category">Running</span>
+                <span class="product-price">₹12,999</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 2 -->
+          <article class="product-card reveal-on-scroll stagger-2" data-id="urban-force-x">
+            <div class="product-image-box">
+              <span class="product-badge">POPULAR</span>
+              <img src="assets/sneakers/urban_force_x.png" alt="URBAN FORCE X - Street Sneaker" class="product-image" loading="lazy">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">URBAN FORCE X</h3>
+              <div class="product-meta">
+                <span class="product-category">Street</span>
+                <span class="product-price">₹9,999</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 3 -->
+          <article class="product-card reveal-on-scroll stagger-3" data-id="nova-01">
+            <div class="product-image-box">
+              <span class="product-badge">LIMITED</span>
+              <img src="assets/sneakers/nova_01.png" alt="NOVA 01 - Lifestyle Sneaker" class="product-image" loading="lazy">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">NOVA 01</h3>
+              <div class="product-meta">
+                <span class="product-category">Lifestyle</span>
+                <span class="product-price">₹11,499</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="collection-cta-box reveal-on-scroll">
+          <a href="products.html" class="btn-primary button-hover" id="view-collection-btn">
+            VIEW FULL COLLECTION <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="footer-logo">SOLE<span class="text-accent">//</span>SHIFT</div>
+          <div class="footer-tagline">MOVE DIFFERENT.</div>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">NAVIGATION</h4>
+          <a href="products.html" class="footer-link">Collection</a>
+          <a href="#story" class="footer-link">Story</a>
+          <a href="cart.html" class="footer-link">Cart</a>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">LEGAL & INFO</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Shipping & Returns</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SOLE//SHIFT. All rights reserved.</p>
+        <p>College FSWD Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Modules -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SoleShiftProducts) {
+        window.SoleShiftProducts.renderCollectionPreview('collection-grid');
+      }
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SOLE//SHIFT - Shopping Cart & Order Summary. Review your selected sneakers and proceed to checkout. READY TO MOVE?">
+  <title>CART — SOLE//SHIFT</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar visible scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="SOLE//SHIFT Home">
+        SOLE<span class="brand-slash">//</span>SHIFT
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="products.html" class="nav-link">COLLECTION</a></li>
+          <li><a href="index.html#story" class="nav-link">STORY</a></li>
+          <li>
+            <a href="cart.html" class="nav-link active" aria-label="Shopping Cart">
+              CART <span class="cart-count-badge">0</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="theme-toggle-btn" aria-label="Switch Theme">
+              <span class="theme-icon">🌙</span>
+              <span class="theme-text">DARK</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+
+      <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="cart-page-main">
+    <section class="cart-section">
+      <div class="container">
+        
+        <!-- CART PAGE HEADER -->
+        <div class="cart-page-header reveal-on-scroll is-revealed">
+          <span class="section-tag">YOUR SELECTION</span>
+          <h1 class="cart-main-title">
+            YOUR <span class="text-accent">CART.</span>
+          </h1>
+          <p class="cart-subtext font-heading">"READY TO MOVE?"</p>
+        </div>
+
+        <!-- CART LAYOUT (ITEMS + SUMMARY GRID) -->
+        <div id="cart-content-wrapper" class="cart-content-grid">
+          
+          <!-- LEFT COLUMN: CART ITEMS LIST -->
+          <div class="cart-items-container" id="cart-items-list">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- RIGHT COLUMN: SUMMARY TOTAL BOX -->
+          <div class="cart-summary-card" id="cart-summary-box">
+            <h2 class="summary-title font-heading">ORDER SUMMARY</h2>
+            
+            <div class="summary-line">
+              <span class="summary-label">SUBTOTAL</span>
+              <span class="summary-value" id="summary-subtotal">₹0</span>
+            </div>
+
+            <div class="summary-line">
+              <span class="summary-label">SHIPPING</span>
+              <span class="summary-value text-accent font-heading">FREE</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-line total-line">
+              <span class="summary-label font-heading">TOTAL</span>
+              <span class="summary-value total-val font-heading text-accent" id="summary-total">₹0</span>
+            </div>
+
+            <div class="summary-actions">
+              <a href="payment.html" class="btn-primary button-hover checkout-btn">
+                PROCEED TO CHECKOUT <span class="arrow">→</span>
+              </a>
+              <a href="products.html" class="continue-shopping-link">
+                ← CONTINUE SHOPPING
+              </a>
+            </div>
+
+            <div class="summary-perks">
+              <div class="perk-item">
+                <span class="perk-icon">⚡</span> FREE EXPRESS DELIVERY ACROSS INDIA
+              </div>
+              <div class="perk-item">
+                <span class="perk-icon">↩</span> 14-DAY EASY RETURNS & EXCHANGES
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- EMPTY CART STATE -->
+        <div id="empty-cart-state" class="empty-cart-container" style="display: none;">
+          <div class="empty-cart-card">
+            <div class="empty-icon-glow">
+              <span class="empty-bag-icon">🎒</span>
+            </div>
+            <h2 class="empty-title font-heading">YOUR CART IS EMPTY.</h2>
+            <p class="empty-desc">"Nothing here yet. Find your next shift."</p>
+            <a href="products.html" class="btn-primary button-hover empty-cta-btn">
+              EXPLORE COLLECTION <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="footer-logo">SOLE<span class="text-accent">//</span>SHIFT</div>
+          <div class="footer-tagline">MOVE DIFFERENT.</div>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">NAVIGATION</h4>
+          <a href="products.html" class="footer-link">Collection</a>
+          <a href="index.html#story" class="footer-link">Story</a>
+          <a href="cart.html" class="footer-link">Cart</a>
+        </div>
+
+        <div class="footer-nav">
+          <h4 class="footer-heading">LEGAL & INFO</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Shipping & Returns</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SOLE//SHIFT. All rights reserved.</p>
+        <p>College FSWD Project</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT MODULES -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    function formatCurrency(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    function renderCartPage() {
+      const cartItems = window.SoleShiftCart.getCart();
+      const itemsList = document.getElementById('cart-items-list');
+      const contentWrapper = document.getElementById('cart-content-wrapper');
+      const emptyState = document.getElementById('empty-cart-state');
+      const subtotalEl = document.getElementById('summary-subtotal');
+      const totalEl = document.getElementById('summary-total');
+
+      if (!cartItems || cartItems.length === 0) {
+        if (contentWrapper) contentWrapper.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'block';
+        return;
+      }
+
+      if (contentWrapper) contentWrapper.style.display = 'grid';
+      if (emptyState) emptyState.style.display = 'none';
+
+      // Render cart item rows
+      itemsList.innerHTML = cartItems.map(item => {
+        const lineTotal = item.price * item.quantity;
+        return `
+          <div class="cart-item-card" data-id="${item.id}" data-size="${item.selectedSize}">
+            <div class="cart-item-thumb">
+              <img src="${item.image}" alt="${item.name}" />
+            </div>
+
+            <div class="cart-item-details">
+              <div class="cart-item-header">
+                <div>
+                  <span class="cart-item-cat">${item.category || 'SNEAKER'}</span>
+                  <h3 class="cart-item-name font-heading">${item.name}</h3>
+                </div>
+                <button type="button" class="cart-remove-btn" onclick="handleRemoveItem('${item.id}', ${item.selectedSize})" aria-label="Remove ${item.name}">
+                  <span>×</span> REMOVE
+                </button>
+              </div>
+
+              <div class="cart-item-meta-row">
+                <div class="cart-size-badge">
+                  SIZE: <span class="size-val">${item.selectedSize}</span>
+                </div>
+
+                <div class="cart-unit-price">
+                  ${formatCurrency(item.price)}
+                </div>
+
+                <div class="cart-qty-controls">
+                  <button type="button" class="cart-qty-btn" onclick="handleQtyChange('${item.id}', ${item.selectedSize}, -1)" aria-label="Decrease quantity">−</button>
+                  <span class="cart-qty-val">${item.quantity}</span>
+                  <button type="button" class="cart-qty-btn" onclick="handleQtyChange('${item.id}', ${item.selectedSize}, 1)" aria-label="Increase quantity">+</button>
+                </div>
+
+                <div class="cart-line-total font-heading text-accent">
+                  ${formatCurrency(lineTotal)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Update Summary Values
+      const subtotal = window.SoleShiftCart.getSubtotal();
+      if (subtotalEl) subtotalEl.textContent = formatCurrency(subtotal);
+      if (totalEl) totalEl.textContent = formatCurrency(subtotal);
+    }
+
+    function handleQtyChange(productId, size, change) {
+      window.SoleShiftCart.updateQuantity(productId, size, change);
+      renderCartPage();
+    }
+
+    function handleRemoveItem(productId, size) {
+      const itemElement = document.querySelector(`.cart-item-card[data-id="${productId}"][data-size="${size}"]`);
+      if (itemElement) {
+        itemElement.style.transition = 'all 0.3s ease';
+        itemElement.style.opacity = '0';
+        itemElement.style.transform = 'translateX(-30px)';
+        
+        setTimeout(() => {
+          window.SoleShiftCart.removeItem(productId, size);
+          renderCartPage();
+        }, 300);
+      } else {
+        window.SoleShiftCart.removeItem(productId, size);
+        renderCartPage();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>
